@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dilcar - Administradora e Corretora de Seguros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1a2e;
+      background: #f8f9fa;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      background: #0a1628;
+      color: #fff;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid #d4a843;
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: #d4a843;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #0a1628;
+    }
+
+    .logo-text h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+    .logo-text span { font-size: 11px; color: #a0b0c8; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    nav a {
+      color: #c0c8d8;
+      text-decoration: none;
+      margin-left: 32px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: #d4a843; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #162a4a 100%);
+      color: #fff;
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 168, 67, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero .container { position: relative; z-index: 1; display: flex; align-items: center; gap: 60px; }
+
+    .hero-content { flex: 1; }
+    .hero-content h2 { font-size: 44px; font-weight: 800; line-height: 1.15; margin-bottom: 16px; letter-spacing: -1px; }
+    .hero-content h2 span { color: #d4a843; }
+    .hero-content p { font-size: 18px; color: #a0b0c8; margin-bottom: 32px; max-width: 520px; }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 24px;
+    }
+
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-size: 28px; font-weight: 700; color: #d4a843; }
+    .hero-stat .label { font-size: 12px; color: #7a8aa0; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+    .hero-badge {
+      flex-shrink: 0;
+      background: rgba(212, 168, 67, 0.1);
+      border: 1px solid rgba(212, 168, 67, 0.3);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      max-width: 280px;
+    }
+
+    .hero-badge .icon { font-size: 48px; margin-bottom: 12px; }
+    .hero-badge strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .hero-badge span { font-size: 13px; color: #a0b0c8; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #6b7a90;
+      font-size: 16px;
+      margin-bottom: 48px;
+    }
+
+    /* About */
+    #sobre { background: #fff; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text p { color: #4a5a6e; margin-bottom: 20px; font-size: 15px; }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .about-card {
+      background: #f0f4f8;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .about-card .emoji { font-size: 28px; margin-bottom: 8px; }
+    .about-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .about-card p { font-size: 12px; color: #6b7a90; }
+
+    /* Services */
+    #servicos { background: #f8f9fa; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #eef2f6;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+
+    .service-card .icon { font-size: 40px; margin-bottom: 16px; }
+    .service-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .service-card p { font-size: 13px; color: #6b7a90; }
+
+    /* Company Info */
+    #empresa { background: #fff; }
+
+    .info-table {
+      max-width: 700px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #eef2f6;
+    }
+
+    .info-row {
+      display: flex;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-label {
+      flex: 0 0 200px;
+      background: #f8f9fa;
+      padding: 14px 20px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #1a1a2e;
+    }
+
+    .info-value {
+      flex: 1;
+      padding: 14px 20px;
+      font-size: 13px;
+      color: #4a5a6e;
+    }
+
+    /* Contact */
+    #contato { background: #f8f9fa; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .contact-item .emoji { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+    .contact-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .contact-item p { font-size: 14px; color: #4a5a6e; }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #dde2e8;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #d4a843;
+    }
+
+    .contact-form textarea { height: 120px; resize: vertical; }
+
+    .btn {
+      display: inline-block;
+      background: #d4a843;
+      color: #0a1628;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 32px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: #c49a35; }
+
+    /* Footer */
+    footer {
+      background: #0a1628;
+      color: #7a8aa0;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer strong { color: #c0c8d8; }
+    footer .divider { margin: 0 8px; color: #3a4a5e; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header .container { flex-direction: column; gap: 12px; }
+      nav a { margin: 0 12px; font-size: 13px; }
+      .hero .container { flex-direction: column; text-align: center; }
+      .hero-content p { margin: 0 auto 32px; }
+      .hero-stats { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .info-row { flex-direction: column; }
+      .info-label { flex: none; }
+      .hero-content h2 { font-size: 32px; }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .about-cards { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">D</div>
+        <div class="logo-text">
+          <h1>Dilcar</h1>
+          <span>Administradora e Corretora de Seguros</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#empresa">Empresa</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h2>Protegendo o que é <span>mais importante</span> para você</h2>
+        <p>Há mais de 20 anos oferecendo soluções completas em seguros com excelência, confiança e atendimento personalizado.</p>
+        <a href="#contato" class="btn">Solicite uma Cotação</a>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">22+</div>
+            <div class="label">Anos de Mercado</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">Micro</div>
+            <div class="label">Empresa</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">Ativa</div>
+            <div class="label">Situação</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="icon">🛡️</div>
+        <strong>CNPJ: 06.267.201/0001-36</strong>
+        <span>Administradora e Corretora de Seguros LTDA</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container">
+      <h2 class="section-title">Sobre Nós</h2>
+      <p class="section-sub">Conheça um pouco da nossa história</p>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>A <strong>Dilcar Administradora e Corretora de Seguros LTDA</strong> é uma empresa séria e comprometida com a proteção dos seus clientes. Fundada em <strong>18 de maio de 2004</strong>, acumulamos mais de duas décadas de experiência no mercado de seguros.</p>
+          <p>Atuamos como <strong>Micro Empresa</strong> optante pelo <strong>Simples Nacional</strong>, oferecendo soluções acessíveis e de qualidade para cada perfil de cliente. Nosso compromisso é oferecer um atendimento transparente, ágil e personalizado.</p>
+          <p>Com sede em <strong>Matriz</strong> e situação cadastral <strong>Ativa</strong>, seguimos firmes no propósito de proteger famílias e patrimônios.</p>
+        </div>
+        <div class="about-cards">
+          <div class="about-card">
+            <div class="emoji">📅</div>
+            <h4>Desde 2004</h4>
+            <p>22 anos de experiência no mercado</p>
+          </div>
+          <div class="about-card">
+            <div class="emoji">🏛️</div>
+            <h4>Sociedade Limitada</h4>
+            <p>Gestão profissional e estruturada</p>
+          </div>
+          <div class="about-card">
+            <div class="emoji">📋</div>
+            <h4>Simples Nacional</h4>
+            <p>Optante desde 01/01/2023</p>
+          </div>
+          <div class="about-card">
+            <div class="emoji">✅</div>
+            <h4>Situação Ativa</h4>
+            <p>Regularizada desde 15/06/2022</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <h2 class="section-title">Nossos Serviços</h2>
+      <p class="section-sub">Soluções completas em seguros para você e sua família</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon">🚗</div>
+          <h3>Seguro Auto</h3>
+          <p>Proteção completa para seu veículo contra roubo, colisão e terceiros.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🏠</div>
+          <h3>Seguro Residencial</h3>
+          <p>Cobertura para sua casa, seu patrimônio e sua família com tranquilidade.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">❤️</div>
+          <h3>Seguro de Vida</h3>
+          <p>Proteção financeira para seus entes queridos nos momentos mais difíceis.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">🏢</div>
+          <h3>Seguro Empresarial</h3>
+          <p>Soluções sob medida para proteger seu negócio e seus colaboradores.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">⚕️</div>
+          <h3>Plano de Saúde</h3>
+          <p>Acesso à rede de saúde de qualidade para você e sua família.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon">✈️</div>
+          <h3>Seguro Viagem</h3>
+          <p>Viaje tranquilo com cobertura para imprevistos nacionais e internacionais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="empresa">
+    <div class="container">
+      <h2 class="section-title">Dados da Empresa</h2>
+      <p class="section-sub">Informações cadastrais e de registro</p>
+      <div class="info-table">
+        <div class="info-row">
+          <div class="info-label">CNPJ</div>
+          <div class="info-value">06.267.201/0001-36</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Razão Social</div>
+          <div class="info-value">Dilcar Administradora e Corretora de Seguros LTDA</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Data de Abertura</div>
+          <div class="info-value">18/05/2004 (22 anos e 30 dias)</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Porte</div>
+          <div class="info-value">Micro Empresa</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Natureza Jurídica</div>
+          <div class="info-value">Sociedade Empresária Limitada</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Capital Social</div>
+          <div class="info-value">R$ 5.000,00</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Situação Cadastral</div>
+          <div class="info-value">Ativa (desde 15/06/2022)</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Optante pelo Simples</div>
+          <div class="info-value">Sim (desde 01/01/2023)</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Tipo</div>
+          <div class="info-value">Matriz</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+      <h2 class="section-title">Entre em Contato</h2>
+      <p class="section-sub">Estamos prontos para atender você</p>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-item">
+            <div class="emoji">📞</div>
+            <div>
+              <h4>Telefone</h4>
+              <p>(11) 0000-0000</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="emoji">📧</div>
+            <div>
+              <h4>E-mail</h4>
+              <p>contato@dilcarseguros.com.br</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="emoji">📍</div>
+            <div>
+              <h4>Endereço</h4>
+              <p>Matriz — São Paulo, SP</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="emoji">🕐</div>
+            <div>
+              <h4>Horário de Atendimento</h4>
+              <p>Seg a Sex, das 9h às 18h</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form">
+          <input type="text" placeholder="Seu nome" required>
+          <input type="email" placeholder="Seu e-mail" required>
+          <input type="tel" placeholder="Seu telefone">
+          <textarea placeholder="Como podemos ajudar?"></textarea>
+          <button type="submit" class="btn">Enviar Mensagem</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Dilcar Administradora e Corretora de Seguros LTDA</strong>
+        <span class="divider">|</span>
+        CNPJ: 06.267.201/0001-36
+      </p>
+      <p style="margin-top: 8px;">
+        &copy; 2025 Dilcar Seguros — Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
